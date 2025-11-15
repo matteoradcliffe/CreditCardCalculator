@@ -11,6 +11,7 @@ import java.util.Objects;
  * consumed by the account and simulator logic.
  */
 
+
 public class Transaction {
 	private final LocalDate date;
     private final double amount;
