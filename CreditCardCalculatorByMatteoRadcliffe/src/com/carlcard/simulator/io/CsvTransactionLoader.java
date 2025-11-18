@@ -12,6 +12,13 @@ import com.carlcard.simulator.model.Transaction;
 import com.carlcard.simulator.model.TransactionCategory;
 import com.carlcard.simulator.model.TransactionType;
 
+/**
+ * Utility class for loading Transaction data from a CSV file.
+ * 
+ * CsvTransactionLoader parses rows with date, amount, and category,
+ * validates the format, and constructs Transaction instances for the model.
+ */
+
 public final class CsvTransactionLoader {
 
     public List<Transaction> load(String csvFilePath) throws IOException, CsvFormatException {
