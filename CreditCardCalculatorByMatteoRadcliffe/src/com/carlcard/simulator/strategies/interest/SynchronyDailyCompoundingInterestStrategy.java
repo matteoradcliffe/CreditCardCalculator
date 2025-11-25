@@ -15,23 +15,24 @@ import com.carlcard.simulator.model.DailyBalanceEntry;
 
 public final class SynchronyDailyCompoundingInterestStrategy implements InterestCalculationStrategy {
 
-    @Override
-    public BigDecimal computeInterest(List<DailyBalanceEntry> dailyBalances, BigDecimal apr) {
-        if (dailyBalances.isEmpty()) {
-            return BigDecimal.ZERO;
-        }
+	@Override
+	public BigDecimal computeInterest(List<DailyBalanceEntry> dailyBalances, BigDecimal apr) {
+	    if (dailyBalances.isEmpty()) {
+	        return BigDecimal.ZERO;
+	    }
 
-        BigDecimal dailyRate =
-                apr.divide(BigDecimal.valueOf(365), 10, RoundingMode.HALF_UP);
+	    BigDecimal dailyRate =
+	            apr.divide(BigDecimal.valueOf(365), 10, RoundingMode.HALF_UP);
 
-        BigDecimal interest = BigDecimal.ZERO;
+	    BigDecimal interest = BigDecimal.ZERO;
 
-        for (DailyBalanceEntry entry : dailyBalances) {
-            interest = interest.add(
-                    entry.getBalance().multiply(dailyRate)
-            );
-        }
+	    for (DailyBalanceEntry entry : dailyBalances) {
+	        interest = interest.add(
+	                entry.getBalance().multiply(dailyRate)
+	        );
+	    }
 
-        return interest;
-    }
+	    // Round final computed interest to cents
+	    return interest.setScale(2, RoundingMode.HALF_UP);
+	}
 }
