@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import com.carlcard.simulator.strategies.interest.InterestCalculationStrategy;
+import com.carlcard.simulator.strategies.payment.PaymentStrategy;
 
 /**
  * Domain model for a single credit card account.

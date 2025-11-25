@@ -10,8 +10,8 @@ import com.carlcard.simulator.model.AccountModel;
  */
 
 public final class MainController {
-
-    private final AccountModel model;
+	
+	private final AccountModel model;
 
     private final FileController fileController;
     private final SimulationController simulationController;
@@ -36,4 +36,9 @@ public final class MainController {
     public StatementNavigationController getNavigationController() {
         return navigationController;
     }
+    
+    public AccountModel getModel() {
+        return model;
+    }
+    
 }

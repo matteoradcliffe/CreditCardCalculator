@@ -2,6 +2,8 @@ package com.carlcard.simulator.model;
 
 import java.math.BigDecimal;
 import java.util.Objects;
+import com.carlcard.simulator.strategies.payment.PaymentBehaviorType;
+import com.carlcard.simulator.strategies.interest.InterestMethodType;
 
 /**
  * Configuration object describing the parameters for a simulation run.

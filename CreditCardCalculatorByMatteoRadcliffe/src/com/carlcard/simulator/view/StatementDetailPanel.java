@@ -4,6 +4,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
 
+import com.carlcard.simulator.controller.MainController;
+import com.carlcard.simulator.model.AccountModel;
 import com.carlcard.simulator.model.MonthlyStatement;
 import com.carlcard.simulator.model.event.ModelEvent;
 import com.carlcard.simulator.model.event.ModelEventType;
@@ -11,12 +13,11 @@ import com.carlcard.simulator.model.event.ModelListener;
 
 /**
  * View panel showing detailed information for a single monthly statement.
- * 
- * StatementDetailPanel presents balances, interest, fees, rewards, and
- * minimum payment for the currently selected cycle.
  */
-
 public final class StatementDetailPanel extends JPanel implements ModelListener {
+
+    private final MainController controller;
+    private final AccountModel model;
 
     private JLabel startDateLabel;
     private JLabel endDateLabel;
@@ -25,7 +26,10 @@ public final class StatementDetailPanel extends JPanel implements ModelListener 
     private JLabel minimumPaymentLabel;
     private JLabel endingBalanceLabel;
 
-    public StatementDetailPanel() {
+    public StatementDetailPanel(MainController controller) {
+        this.controller = controller;
+        this.model = controller.getModel();
+
         setLayout(new GridLayout(6, 1));
 
         startDateLabel = new JLabel("Start Date: ");
@@ -41,28 +45,54 @@ public final class StatementDetailPanel extends JPanel implements ModelListener 
         add(feesLabel);
         add(minimumPaymentLabel);
         add(endingBalanceLabel);
+
+        // Register listener
+        model.addListener(this);
+    }
+
+    /**
+     * Refreshes the panel based on the current statement in the model.
+     */
+    public void refresh() {
+        MonthlyStatement stmt = getCurrentStatement();
+
+        if (stmt != null) {
+            startDateLabel.setText("Start Date: " + stmt.getStartDate());
+            endDateLabel.setText("End Date: " + stmt.getEndDate());
+            interestLabel.setText("Interest: " + stmt.getInterest());
+            feesLabel.setText("Fees: " + stmt.getFees());
+            minimumPaymentLabel.setText("Minimum Payment: (computed later)");
+            endingBalanceLabel.setText("Ending Balance: " + stmt.getEndingBalance());
+        }
+
+        revalidate();
+        repaint();
+    }
+
+    private MonthlyStatement getCurrentStatement() {
+        if (model.getLastResult() == null)
+            return null;
+
+        // For now, always show the most recent statement
+        return model
+                .getLastResult()
+                .getStatements()
+                .get(model.getLastResult().getStatements().size() - 1);
     }
 
     @Override
     public void modelChanged(ModelEvent evt) {
-        if (evt.getType() == ModelEventType.STATEMENT_SELECTED ||
-            evt.getType() == ModelEventType.SIMULATION_COMPLETED) {
+        ModelEventType type = evt.getType();
 
-            Object payload = evt.getPayload();
+        switch (type) {
+            case STATEMENT_SELECTED:
+            case SIMULATION_COMPLETED:
+            case FILE_LOADED:
+                refresh();
+                break;
 
-            if (payload instanceof MonthlyStatement) {
-                MonthlyStatement stmt = (MonthlyStatement) payload;
-
-                startDateLabel.setText("Start Date: " + stmt.getStartDate());
-                endDateLabel.setText("End Date: " + stmt.getEndDate());
-                interestLabel.setText("Interest: " + stmt.getInterest());
-                feesLabel.setText("Fees: " + stmt.getFees());
-
-                // Minimum payment placeholder (computed by PaymentStrategy normally)
-                minimumPaymentLabel.setText("Minimum Payment: (computed later)");
-
-                endingBalanceLabel.setText("Ending Balance: " + stmt.getEndingBalance());
-            }
+            default:
+                break;
         }
     }
 }

@@ -1,8 +1,15 @@
 package com.carlcard.simulator.model;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+
+import com.carlcard.simulator.strategies.payment.PaymentStrategy;
+import com.carlcard.simulator.strategies.payment.PaymentStrategyFactory;
+import com.carlcard.simulator.strategies.interest.InterestCalculationStrategy;
+import com.carlcard.simulator.strategies.interest.InterestStrategyFactory;
 
 /**
  * Core simulation engine for the credit card account.
@@ -10,7 +17,6 @@ import java.util.Objects;
  * AccountSimulator drives the progression through days and billing cycles,
  * applying payment and interest strategies to produce a simulation result.
  */
-
 public final class AccountSimulator {
 
     private final CreditCardAccount account;
@@ -29,12 +35,13 @@ public final class AccountSimulator {
                 PaymentStrategyFactory.create(config.getPaymentBehavior());
 
         InterestCalculationStrategy interestStrategy =
-                InterestCalculationStrategyFactory.create(config.getInterestMethod());
+                InterestStrategyFactory.create(config.getInterestMethod());
 
-        // Placeholder for looping over 12 months
-        for (int month = 1; month <= 12; month++) {
+        // Simulate a 12-month cycle (placeholder logic)
+        LocalDate yearStart = LocalDate.of(2025, 1, 1);
 
-            MonthlyStatement stmt = generateMonthlyStatement(month);
+        for (int month = 0; month < 12; month++) {
+            MonthlyStatement stmt = generateMonthlyStatement(month, yearStart);
 
             applyPaymentStrategy(stmt, paymentStrategy);
             applyInterestStrategy(stmt, interestStrategy);
@@ -42,7 +49,6 @@ public final class AccountSimulator {
             statements.add(stmt);
         }
 
-        // Placeholder summary values
         return new AccountSimulationResult(
                 statements,
                 /* totalInterest */ statements.stream()
@@ -54,32 +60,36 @@ public final class AccountSimulator {
                 /* totalRewards */ statements.stream()
                         .map(s -> s.getRewards().getTotalRewards())
                         .reduce(BigDecimal.ZERO, BigDecimal::add),
-                /* finalBalance */ statements.get(statements.size() - 1).getEndingBalance()
+                /* finalBalance */ statements
+                        .get(statements.size() - 1)
+                        .getEndingBalance()
         );
     }
 
-    private MonthlyStatement generateMonthlyStatement(int month) {
-        // Placeholder — Wave 2 will implement full logic
+    private MonthlyStatement generateMonthlyStatement(int monthIndex, LocalDate yearStart) {
+
+        LocalDate start = yearStart.plusMonths(monthIndex);
+        LocalDate end = start.plusDays(29); // simple 30-day cycle placeholder
 
         return new MonthlyStatement(
-                /* startDate */ null,
-                /* endDate */ null,
-                /* startingBalance */ BigDecimal.ZERO,
-                /* endingBalance */ BigDecimal.ZERO,
-                /* interest */ BigDecimal.ZERO,
-                /* fees */ BigDecimal.ZERO,
-                /* rewards */ new RewardSummary()
+                start,
+                end,
+                BigDecimal.ZERO,   // placeholder starting balance
+                BigDecimal.ZERO,   // placeholder ending balance
+                BigDecimal.ZERO,   // interest
+                BigDecimal.ZERO,   // fees
+                new RewardSummary()
         );
     }
 
     private void applyPaymentStrategy(MonthlyStatement stmt, PaymentStrategy strategy) {
-        // Placeholder — Wave 2 logic
+        // Placeholder logic for now
         Objects.requireNonNull(stmt);
         Objects.requireNonNull(strategy);
     }
 
     private void applyInterestStrategy(MonthlyStatement stmt, InterestCalculationStrategy strategy) {
-        // Placeholder — Wave 2 logic
+        // Placeholder logic for now
         Objects.requireNonNull(stmt);
         Objects.requireNonNull(strategy);
     }
