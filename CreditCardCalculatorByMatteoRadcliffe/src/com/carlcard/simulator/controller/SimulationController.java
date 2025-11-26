@@ -22,11 +22,11 @@ public final class SimulationController {
     }
 
     public void runSimulation(AccountSimulationConfig config) {
-        // Required by spec: ensure factories are invoked
-        PaymentStrategyFactory.create(config.getPaymentBehavior());
-        InterestStrategyFactory.create(config.getInterestMethod());
 
-        // Model already stores config and handles event dispatch internally
-        model.runSimulation();
+        // Store the new config inside the model
+        model.setConfig(config);
+
+        // Run simulation with THIS config
+        model.runSimulation(config);
     }
 }

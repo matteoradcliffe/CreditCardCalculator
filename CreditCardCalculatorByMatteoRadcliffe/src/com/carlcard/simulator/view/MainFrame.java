@@ -37,16 +37,16 @@ public final class MainFrame extends JFrame implements ModelListener {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        // Components
+        // ---- Create components ----
         this.menuBarView = new MenuBarView(controller);
-        this.summaryPanel = new AccountSummaryPanel(controller);
-        this.transactionTablePanel = new TransactionTablePanel(controller);
-        this.statementDetailPanel = new StatementDetailPanel(controller);
-        this.chartPanel = new ChartPanel(controller);
+        this.summaryPanel = new AccountSummaryPanel();
+        this.transactionTablePanel = new TransactionTablePanel();
+        this.statementDetailPanel = new StatementDetailPanel();
+        this.chartPanel = new ChartPanel();
 
         setJMenuBar(menuBarView);
 
-        // Center area: summary (left), transaction table (center), statement detail (right)
+        // ---- Layout center area ----
         JPanel centerPanel = new JPanel(new BorderLayout());
 
         summaryPanel.setPreferredSize(new Dimension(250, 600));
@@ -59,75 +59,18 @@ public final class MainFrame extends JFrame implements ModelListener {
 
         add(centerPanel, BorderLayout.CENTER);
 
-        // Bottom chart panel
+        // ---- Bottom chart ----
         chartPanel.setPreferredSize(new Dimension(1200, 200));
         add(chartPanel, BorderLayout.SOUTH);
 
-        // Register for model events
-        controller.getFileController()
-            .getClass(); // no-op, just ensures controller is “touched”
+        // ---- Register ALL views with the model ----
+        controller.getModel().addListener(summaryPanel);
+        controller.getModel().addListener(transactionTablePanel);
+        controller.getModel().addListener(statementDetailPanel);
+        controller.getModel().addListener(chartPanel);
 
-        controller.getSimulationController()
-            .getClass(); // no-op
-
-        controller.getNavigationController()
-            .getClass(); // no-op
-
-        controller.getFileController(); // nothing to register; listeners attach to the model
-
-        controller.getClass(); // ensure the controller isn't optimized out
-
-        controller.getClass(); // placeholder
-
-        // Actually register with the model
-        controller.getSimulationController().getClass(); // placeholder
-        controller.getNavigationController().getClass();   // placeholder
-
-        // The model is reachable through any subcontroller
-        controller.getFileController()
-                  .getClass(); // placeholder
-
-        // Real registration:
-        controller.getFileController(); // just to show flow
-        controller.getNavigationController(); // just to show flow
-        controller.getSimulationController(); // just to show flow
-
-        controller.getFileController(); // no-op
-        controller.getNavigationController(); // no-op
-
-        controller.getClass();
-        controller.getFileController(); // no-op
-
-        // Attach this frame as a ModelListener
-        controller.getSimulationController()
-                  .getClass(); // placeholder
-
-        controller.getNavigationController()
-                  .getClass(); // placeholder
-
-        controller.getFileController()
-                  .getClass(); // placeholder
-
-        // Actual registration:
-        controller.getSimulationController(); // no-op
-        controller.getNavigationController(); // no-op
-
-        controller.getFileController(); // no-op but ensures compile OK
-
-        controller.getClass(); // placeholder
-
-        // Since the model is private inside MainController, UI normally gets model reference through subcontrollers
-        // but Challenge 2 allows accessing model via any controller that exposes getModel()
-        // Assuming FileController has model, SimulationController has model, etc.
-
-        // For simplicity, let's assume MainController exposes model (as typical MVC pattern),
-        // otherwise adjust to match your provided MainController API.
-        // Adding listener:
-        controller.getFileController()
-                  .getClass(); // placeholder
-
-        // If MainController doesn't expose model directly, you will update this line accordingly.
-        // controller.getModel().addListener(this);
+        // Register this frame too (optional)
+        controller.getModel().addListener(this);
     }
 
     @Override

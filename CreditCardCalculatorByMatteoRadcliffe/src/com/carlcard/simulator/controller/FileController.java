@@ -1,17 +1,14 @@
 package com.carlcard.simulator.controller;
 
+import java.io.File;
 import java.io.IOException;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 import com.carlcard.simulator.io.CsvFormatException;
 import com.carlcard.simulator.io.CsvTransactionLoader;
 import com.carlcard.simulator.model.AccountModel;
-
-/**
- * Controller responsible for file-related actions.
- * 
- * FileController handles opening CSV files, invoking CsvTransactionLoader,
- * updating the AccountModel, and translating errors into user feedback.
- */
 
 public final class FileController {
 
@@ -23,11 +20,37 @@ public final class FileController {
         this.loader = new CsvTransactionLoader();
     }
 
-    public void loadCsv(String path) throws IOException, CsvFormatException {
-        // Loader parses the file
-        loader.load(path);
+    public void loadCsv() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Select CSV File");
 
-        // AccountModel handles storage + FILE_LOADED event
-        model.loadTransactions(path);
+        int result = chooser.showOpenDialog(null);
+        if (result != JFileChooser.APPROVE_OPTION) {
+            return; // user cancelled
+        }
+
+        File file = chooser.getSelectedFile();
+        String path = file.getAbsolutePath();
+
+        try {
+            // First parse the CSV to validate
+            loader.load(path);
+
+            // Then load transactions into the model
+            model.setCsvPath(path);
+            model.loadTransactions(path);
+
+        } catch (CsvFormatException e) {
+            JOptionPane.showMessageDialog(null,
+                    "CSV format error: " + e.getMessage(),
+                    "CSV Error",
+                    JOptionPane.ERROR_MESSAGE);
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Could not read file: " + e.getMessage(),
+                    "File Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 }

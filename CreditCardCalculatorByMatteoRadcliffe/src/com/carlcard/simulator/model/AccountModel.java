@@ -5,19 +5,12 @@ import com.carlcard.simulator.model.event.ModelEventType;
 import com.carlcard.simulator.model.event.ModelListener;
 import com.carlcard.simulator.io.CsvTransactionLoader;
 import com.carlcard.simulator.io.CsvFormatException;
-import com.carlcard.simulator.strategies.payment.PaymentStrategy;
-import com.carlcard.simulator.strategies.payment.PaymentStrategyFactory;
-import com.carlcard.simulator.strategies.interest.InterestCalculationStrategy;
-import com.carlcard.simulator.strategies.interest.InterestStrategyFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.io.IOException;
 
-/**
- * MVC model façade for the CarlCard simulator.
- */
 public final class AccountModel {
 
     private final CreditCardAccount account;
@@ -26,9 +19,18 @@ public final class AccountModel {
 
     private final List<ModelListener> listeners = new ArrayList<>();
 
-    public AccountModel(CreditCardAccount account, AccountSimulationConfig config) {
+    private String csvPath;
+
+    public AccountModel(CreditCardAccount account) {
         this.account = Objects.requireNonNull(account);
-        this.config = Objects.requireNonNull(config);
+    }
+
+    public void setCsvPath(String path) {
+        this.csvPath = path;
+    }
+
+    public void setConfig(AccountSimulationConfig newConfig) {
+        this.config = Objects.requireNonNull(newConfig);
     }
 
     public void loadTransactions(String csvPath) {
@@ -39,20 +41,18 @@ public final class AccountModel {
                 account.addTransaction(t);
             }
             fireEvent(new ModelEvent(ModelEventType.FILE_LOADED, null));
-        } 
+        }
         catch (IOException | CsvFormatException e) {
             fireEvent(new ModelEvent(ModelEventType.ERROR_OCCURRED, e));
         }
     }
 
-    public void runSimulation() {
-        // Build strategies
-        PaymentStrategy payStrategy = PaymentStrategyFactory.create(config.getPaymentBehavior());
-        InterestCalculationStrategy intStrategy = 
-                InterestStrategyFactory.create(config.getInterestMethod());
+    public void runSimulation(AccountSimulationConfig config) {
+        Objects.requireNonNull(config);
+
+        this.config = config;
 
         AccountSimulator simulator = new AccountSimulator(account, config);
-
         lastResult = simulator.runSimulation();
 
         fireEvent(new ModelEvent(ModelEventType.SIMULATION_COMPLETED, lastResult));

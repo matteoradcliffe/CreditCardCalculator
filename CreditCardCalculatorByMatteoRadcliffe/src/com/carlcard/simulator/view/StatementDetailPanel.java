@@ -16,9 +16,6 @@ import com.carlcard.simulator.model.event.ModelListener;
  */
 public final class StatementDetailPanel extends JPanel implements ModelListener {
 
-    private final MainController controller;
-    private final AccountModel model;
-
     private JLabel startDateLabel;
     private JLabel endDateLabel;
     private JLabel interestLabel;
@@ -26,10 +23,7 @@ public final class StatementDetailPanel extends JPanel implements ModelListener 
     private JLabel minimumPaymentLabel;
     private JLabel endingBalanceLabel;
 
-    public StatementDetailPanel(MainController controller) {
-        this.controller = controller;
-        this.model = controller.getModel();
-
+    public StatementDetailPanel() {
         setLayout(new GridLayout(6, 1));
 
         startDateLabel = new JLabel("Start Date: ");
@@ -45,39 +39,11 @@ public final class StatementDetailPanel extends JPanel implements ModelListener 
         add(feesLabel);
         add(minimumPaymentLabel);
         add(endingBalanceLabel);
-
-        // Register listener
-        model.addListener(this);
     }
 
-    /**
-     * Refreshes the panel based on the current statement in the model.
-     */
     public void refresh() {
-        MonthlyStatement stmt = getCurrentStatement();
-
-        if (stmt != null) {
-            startDateLabel.setText("Start Date: " + stmt.getStartDate());
-            endDateLabel.setText("End Date: " + stmt.getEndDate());
-            interestLabel.setText("Interest: " + stmt.getInterest());
-            feesLabel.setText("Fees: " + stmt.getFees());
-            minimumPaymentLabel.setText("Minimum Payment: (computed later)");
-            endingBalanceLabel.setText("Ending Balance: " + stmt.getEndingBalance());
-        }
-
-        revalidate();
+    		revalidate();
         repaint();
-    }
-
-    private MonthlyStatement getCurrentStatement() {
-        if (model.getLastResult() == null)
-            return null;
-
-        // For now, always show the most recent statement
-        return model
-                .getLastResult()
-                .getStatements()
-                .get(model.getLastResult().getStatements().size() - 1);
     }
 
     @Override

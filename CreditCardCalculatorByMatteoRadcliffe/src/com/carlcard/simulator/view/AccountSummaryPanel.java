@@ -19,18 +19,12 @@ import com.carlcard.simulator.model.event.ModelListener;
  */
 public final class AccountSummaryPanel extends JPanel implements ModelListener {
 
-    private final MainController controller;
-    private final AccountModel model;
-
     private JLabel totalInterestLabel;
     private JLabel totalFeesLabel;
     private JLabel totalRewardsLabel;
     private JLabel finalBalanceLabel;
 
-    public AccountSummaryPanel(MainController controller) {
-        this.controller = controller;
-        this.model = controller.getModel();
-        
+    public AccountSummaryPanel() {
         setLayout(new GridLayout(4, 1));
 
         totalInterestLabel = new JLabel("Total Interest: ");
@@ -42,24 +36,10 @@ public final class AccountSummaryPanel extends JPanel implements ModelListener {
         add(totalFeesLabel);
         add(totalRewardsLabel);
         add(finalBalanceLabel);
-
-        // Register as model listener
-        model.addListener(this);
     }
 
-    /**
-     * Refreshes panel contents by pulling the latest result from the model.
-     */
     public void refresh() {
-        AccountSimulationResult result = model.getLastResult();
-        if (result != null) {
-            totalInterestLabel.setText("Total Interest: " + result.getTotalInterest());
-            totalFeesLabel.setText("Total Fees: " + result.getTotalFees());
-            totalRewardsLabel.setText("Total Rewards: " + result.getTotalRewards());
-            finalBalanceLabel.setText("Final Balance: " + result.getFinalBalance());
-        }
-
-        revalidate();
+    		revalidate();
         repaint();
     }
 

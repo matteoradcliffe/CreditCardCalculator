@@ -44,16 +44,7 @@ public final class MenuBarView extends JMenuBar {
         openCsvItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                JFileChooser chooser = new JFileChooser();
-                int result = chooser.showOpenDialog(null);
-                if (result == JFileChooser.APPROVE_OPTION) {
-                    File file = chooser.getSelectedFile();
-                    try {
-                        controller.getFileController().loadCsv(file.getAbsolutePath());
-                    } catch (Exception ex) {
-                        ex.printStackTrace();
-                    }
-                }
+                controller.getFileController().loadCsv();
             }
         });
 

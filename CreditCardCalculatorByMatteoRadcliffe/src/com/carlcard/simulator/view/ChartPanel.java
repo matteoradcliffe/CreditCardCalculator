@@ -19,33 +19,13 @@ import com.carlcard.simulator.model.event.ModelListener;
  */
 public final class ChartPanel extends JPanel implements ModelListener {
 
-    private final MainController controller;
-    private final AccountModel model;
-
     private String message = "No data loaded";
 
-    public ChartPanel(MainController controller) {
-        this.controller = controller;
-        this.model = controller.getModel();
-
+    public ChartPanel() {
         setBackground(Color.WHITE);
-
-        // register as listener
-        model.addListener(this);
     }
 
-    /**
-     * Refreshes the chart based on current simulation result.
-     */
     public void refresh() {
-        AccountSimulationResult result = model.getLastResult();
-        if (result != null) {
-            message = "Simulation completed: " +
-                      result.getStatements().size() + " statements";
-        } else {
-            message = "No data loaded";
-        }
-
         repaint();
     }
 
@@ -67,8 +47,6 @@ public final class ChartPanel extends JPanel implements ModelListener {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-
-        g.setColor(Color.BLACK);
         g.drawString(message, 20, 20);
     }
 }
