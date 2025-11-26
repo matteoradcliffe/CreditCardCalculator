@@ -1,6 +1,7 @@
 Prompt for implementation: 
 "Please provide waves using the architecture you gave me.
 Start by giving me the code that is most important to the least important code."
+"provide some tests for this code"
 
 
 Report: 
