@@ -43,7 +43,11 @@ public final class AccountSimulator {
         LocalDate yearStart = LocalDate.of(2025, 1, 1);
 
         for (int month = 0; month < 12; month++) {
-            MonthlyStatement stmt = generateMonthlyStatement(month, yearStart);
+            MonthlyStatement stmt = statementFactory.generateStatement(
+                    account,
+                    config,
+                    month,
+                    yearStart);
 
             applyPaymentStrategy(stmt, paymentStrategy);
             applyInterestStrategy(stmt, interestStrategy);
@@ -68,21 +72,6 @@ public final class AccountSimulator {
         );
     }
 
-    private MonthlyStatement generateMonthlyStatement(int monthIndex, LocalDate yearStart) {
-
-        LocalDate start = yearStart.plusMonths(monthIndex);
-        LocalDate end = start.plusDays(29); // simple 30-day cycle placeholder
-
-        return new MonthlyStatement(
-                start,
-                end,
-                BigDecimal.ZERO,   // placeholder starting balance
-                BigDecimal.ZERO,   // placeholder ending balance
-                BigDecimal.ZERO,   // interest
-                BigDecimal.ZERO,   // fees
-                new RewardSummary()
-        );
-    }
 
     private void applyPaymentStrategy(MonthlyStatement stmt, PaymentStrategy strategy) {
         // Placeholder logic for now
