@@ -21,10 +21,12 @@ public final class AccountSimulator {
 
     private final CreditCardAccount account;
     private final AccountSimulationConfig config;
+    private final MonthlyStatementFactory statementFactory;
 
     public AccountSimulator(CreditCardAccount account, AccountSimulationConfig config) {
         this.account = Objects.requireNonNull(account, "account cannot be null");
         this.config = Objects.requireNonNull(config, "config cannot be null");
+        this.statementFactory = new MonthlyStatementFactory();
     }
 
     public AccountSimulationResult runSimulation() {
