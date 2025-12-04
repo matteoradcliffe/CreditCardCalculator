@@ -29,6 +29,11 @@ public final class MenuBarView extends JMenuBar {
 
     public MenuBarView(MainController controller) {
         this.controller = controller;
+        
+        JMenu toolsMenu = new JMenu("Tools");
+        JMenuItem compareStrategiesItem = new JMenuItem("Compare Payment Strategies");
+        toolsMenu.add(compareStrategiesItem);
+
 
         JMenu fileMenu = new JMenu("File");
         JMenuItem openCsvItem = new JMenuItem("Open CSV...");
@@ -39,6 +44,7 @@ public final class MenuBarView extends JMenuBar {
         simMenu.add(runSimItem);
 
         add(fileMenu);
+        add(toolsMenu);
         add(simMenu);
 
         openCsvItem.addActionListener(new ActionListener() {
@@ -63,6 +69,13 @@ public final class MenuBarView extends JMenuBar {
                 );
 
                 controller.getSimulationController().runSimulation(config);
+            }
+        });
+        
+        compareStrategiesItem.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                controller.showStrategyComparison();
             }
         });
     }
