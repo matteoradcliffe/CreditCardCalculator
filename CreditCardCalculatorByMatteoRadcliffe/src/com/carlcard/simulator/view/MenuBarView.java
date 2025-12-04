@@ -33,6 +33,11 @@ public final class MenuBarView extends JMenuBar {
         JMenu toolsMenu = new JMenu("Tools");
         JMenuItem compareStrategiesItem = new JMenuItem("Compare Payment Strategies");
         toolsMenu.add(compareStrategiesItem);
+        
+        JMenuItem compareAPRItem = new JMenuItem("Compare APRs");
+        toolsMenu.add(compareAPRItem);
+
+        compareAPRItem.addActionListener(e -> controller.showAPRComparison());
 
 
         JMenu fileMenu = new JMenu("File");

@@ -80,6 +80,13 @@ public final class AccountModel {
 
         return simulator.runSimulation();
     }
+    public AccountSimulationConfig getConfig() {
+        return this.config;
+    }
+    
+    public CreditCardAccount getAccount() {
+        return this.account;
+    }
 
     public void fireEvent(ModelEvent event) {
         for (ModelListener l : listeners) {

@@ -1,5 +1,7 @@
 package com.carlcard.simulator.controller;
 
+import com.carlcard.simulator.controller.APRComparisonController;
+import com.carlcard.simulator.view.APRComparisonView;
 import com.carlcard.simulator.model.AccountModel;
 import com.carlcard.simulator.view.StrategyComparisonView;
 /**
@@ -11,8 +13,10 @@ import com.carlcard.simulator.view.StrategyComparisonView;
 
 public final class MainController {
 	
-	private final AccountModel model;
 	
+	
+	private final AccountModel model;
+	private final APRComparisonController aprComparisonController;
 	private final StrategyComparisonController strategyComparisonController;
     private final FileController fileController;
     private final SimulationController simulationController;
@@ -21,6 +25,7 @@ public final class MainController {
     public MainController(AccountModel model) {
         this.model = model;
         
+        this.aprComparisonController = new APRComparisonController(model);
         this.strategyComparisonController = new StrategyComparisonController(model);
         this.fileController = new FileController(model);
         this.simulationController = new SimulationController(model);
@@ -47,6 +52,12 @@ public final class MainController {
     
     public AccountModel getModel() {
         return model;
+    }
+    
+    public void showAPRComparison() {
+        var data = aprComparisonController.collectAPRData();
+        APRComparisonView view = new APRComparisonView(data);
+        view.setVisible(true);
     }
     
 }

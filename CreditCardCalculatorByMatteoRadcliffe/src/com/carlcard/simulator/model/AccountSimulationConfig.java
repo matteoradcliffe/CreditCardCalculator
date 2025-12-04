@@ -73,4 +73,15 @@ public final class AccountSimulationConfig {
                 this.csvFilePath
         );
     }
+    
+    public AccountSimulationConfig copyWithApr(BigDecimal newApr) {
+        return new AccountSimulationConfig(
+                this.paymentBehavior,
+                this.interestMethod,
+                this.startingBalance,
+                newApr,
+                this.penaltyApr,
+                this.csvFilePath
+        );
+    }
 }
