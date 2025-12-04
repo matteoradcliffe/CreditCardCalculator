@@ -5,6 +5,7 @@ import com.carlcard.simulator.model.event.ModelEventType;
 import com.carlcard.simulator.model.event.ModelListener;
 import com.carlcard.simulator.io.CsvTransactionLoader;
 import com.carlcard.simulator.io.CsvFormatException;
+import com.carlcard.simulator.strategies.payment.PaymentBehaviorType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +65,20 @@ public final class AccountModel {
 
     public void addListener(ModelListener listener) {
         listeners.add(Objects.requireNonNull(listener));
+    }
+    
+    public AccountSimulationResult runSimulationForStrategy(PaymentBehaviorType behavior) {
+        if (this.config == null) {
+            throw new IllegalStateException("Simulation config is not set.");
+        }
+
+        AccountSimulationConfig strategyConfig =
+                this.config.copyWithPaymentBehavior(behavior);
+
+        AccountSimulator simulator =
+                new AccountSimulator(this.account, strategyConfig);
+
+        return simulator.runSimulation();
     }
 
     public void fireEvent(ModelEvent event) {

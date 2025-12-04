@@ -62,4 +62,15 @@ public final class AccountSimulationConfig {
     public String getCsvFilePath() {
         return csvFilePath;
     }
+    
+    public AccountSimulationConfig copyWithPaymentBehavior(PaymentBehaviorType newBehavior) {
+        return new AccountSimulationConfig(
+                newBehavior,
+                this.interestMethod,
+                this.startingBalance,
+                this.apr,
+                this.penaltyApr,
+                this.csvFilePath
+        );
+    }
 }
