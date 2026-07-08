@@ -11,6 +11,9 @@ A Java application that performs common credit card financial calculations, incl
 
 ## Tech Stack
 - Java
+- HTML
+- CSS
+- JavaScript
 
 ## What I Learned
 - Mathematical programming
